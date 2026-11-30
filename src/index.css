@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+button, [role="button"], a, label[for], input[type="checkbox"], input[type="radio"], select { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background-color: #f7f8f2;
+  background-image: radial-gradient(#dfe4d8 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  color: #243e34;
+  min-height: 100svh;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f0f1ec; }
+::-webkit-scrollbar-thumb { background: #c8cfc0; border-radius: 6px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  0%  { opacity: 0; transform: scale(0.6) rotate(var(--rot, 0deg)); }
+  70% { transform: scale(1.1) rotate(var(--rot, 0deg)); }
+  100%{ opacity: 1; transform: scale(1) rotate(var(--rot, 0deg)); }
+}
+@keyframes pulse-soft {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.45; }
+}
+
+.anim-fade-up { animation: fadeUp 0.4s ease forwards; }
+.anim-pop-in  { animation: popIn 0.4s cubic-bezier(.34,1.56,.64,1) forwards; }
+.anim-pulse   { animation: pulse-soft 1.4s ease-in-out infinite; }
+
+/* Soft card — Figma style (used by Lobby, Game sidebar, etc.) */
+.card {
+  background: #fffffb;
+  border: 1.5px solid #dce2d4;
+  border-radius: 22px;
+}
+
+/* Chunky button (used by GridSetup, Scoreboard) */
+.btn-chunky {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 24px;
+  font-weight: 800;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(.34,1.56,.64,1), filter 0.15s;
+  width: 100%;
+}
+.btn-chunky:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.btn-chunky:active:not(:disabled) {
+  transform: translateY(1px);
+  filter: brightness(0.95);
+}
+.btn-chunky:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Chunky input */
+.input-chunky {
+  border: 2px solid #c8d0be;
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fffffb;
+  color: #243e34;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  width: 100%;
+}
+.input-chunky:focus {
+  border-color: #2c6247;
+  box-shadow: 0 0 0 4px rgba(44,98,71,0.12);
+  background: #fff;
+}
+.input-chunky::placeholder {
+  color: #9aaa90;
+  font-weight: 600;
+}
+
+/* Lobby two-column grid — responsive */
+.lobby-grid {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .lobby-grid { grid-template-columns: 1.18fr 1fr; }
+}
+
+/* Game two-column grid — responsive */
+.game-grid {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .game-grid { grid-template-columns: 7fr 3fr; }
+}
+
+/* GridSetup two-panel layout */
+.setup-grid {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-direction: column;
+}
+@media (min-width: 1024px) {
+  .setup-grid { flex-direction: row; align-items: stretch; }
+  .pool-panel { width: 200px !important; flex-shrink: 0; }
+
+}
+
+/* Badge pill */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
