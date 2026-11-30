@@ -74,7 +74,7 @@ export default function Lobby({
             Let the good times roll
           </div>
             {/* BINGO tiles + room code button on the same row */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, marginBottom: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 20, marginBottom: 12 }}>
               <div style={{ display: 'flex', gap: 8 }}>
                 {['B','I','N','G','O'].map((l, i) => (
                   <div key={i} style={{
